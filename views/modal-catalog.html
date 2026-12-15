@@ -1,0 +1,21 @@
+<div id="modal-edit-srv" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[340px] rounded-3xl p-5 space-y-3">
+      <h3 class="font-extrabold text-sm text-[#15192c]">Edit Layanan Jasa</h3>
+      <input type="hidden" id="edit-srv-id">
+      <input type="text" id="edit-srv-name" class="w-full border rounded-xl p-2.5 text-xs font-bold">
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[10px] text-slate-400">Harga Normal</label>
+          <input type="number" id="edit-srv-price" class="w-full border rounded-xl p-2 text-xs">
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-400">Harga Grosir (>50)</label>
+          <input type="number" id="edit-srv-bulk" class="w-full border rounded-xl p-2 text-xs">
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeModal('modal-edit-srv')" class="flex-1 bg-slate-100 py-2 rounded-xl text-xs font-bold">Batal</button>
+        <button onclick="saveEditedService()" class="flex-1 bg-[#15192c] text-white py-2 rounded-xl text-xs font-bold">Simpan</button>
+      </div>
+    </div>
+  </div>

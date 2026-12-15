@@ -1,0 +1,79 @@
+<section id="view-dashboard" class="space-y-5">
+<div class="dash-intro"><div><p class="eyebrow">RINGKASAN TOKO</p><h2>Penjualan hari ini</h2><p id="dash-date" class="text-xs text-slate-500"></p></div><button class="primary-action" onclick="navigate('pos')">＋ Transaksi</button></div>
+<div class="metric-grid"><article class="metric lime"><span>Omzet hari ini</span><strong id="dash-omzet">Rp 0</strong><small>Rekap harian</small></article><article class="metric ice"><span>Estimasi laba</span><strong id="dash-profit">Rp 0</strong><small>Berdasarkan laporan</small></article><article class="metric sky"><span>Transaksi selesai</span><strong id="dash-count">0</strong><small>Pesanan hari ini</small></article><article class="metric dark"><span>Antrean aktif</span><strong id="dash-active">0</strong><small>Semua tanggal</small></article></div>
+<div class="menu-card chart-card"><div class="dash-intro"><div><p class="eyebrow">PERFORMA</p><h2>Grafik penjualan</h2><p class="text-xs text-slate-500">Omzet berdasarkan laporan harian</p></div><select id="chart-period" onchange="renderDashboard()" aria-label="Periode grafik"><option value="7">7 hari</option><option value="30">30 hari</option></select></div><p id="chart-total" class="chart-total"></p><div id="sales-chart" class="sales-chart" aria-label="Grafik omzet harian"></div><p id="chart-detail" class="text-xs text-slate-500 mt-3" aria-live="polite">Pilih batang untuk melihat detail.</p></div>
+<div class="dash-intro"><h2>Menu utama</h2><span class="text-xs text-slate-500">Kelola toko</span></div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+        <button onclick="navigate('pos')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px]">
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <rect x="12" y="14" width="40" height="36" rx="8" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="18" y="20" width="28" height="10" rx="3" fill="#F472B6" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="22" cy="37" r="2.5" fill="#1E293B"/><circle cx="32" cy="37" r="2.5" fill="#1E293B"/><circle cx="42" cy="37" r="2.5" fill="#1E293B"/>
+              <circle cx="22" cy="44" r="2.5" fill="#1E293B"/><circle cx="32" cy="44" r="2.5" fill="#1E293B"/><circle cx="42" cy="44" r="2.5" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Kasir (POS)</span>
+        </button>
+
+        <button onclick="navigate('stock')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px]">
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <path d="M14 26L32 16L50 26V46L32 54L14 46V26Z" fill="#FBCFE8" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M14 26L32 35L50 26" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M32 35V54" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M22 21L40 30" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Stok & Rim</span>
+        </button>
+
+        <button onclick="navigate('orders')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px] relative">
+          <span id="badge-queue" class="absolute top-3 right-3 bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">2</span>
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <rect x="16" y="10" width="28" height="40" rx="5" fill="#E0E7FF" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M23 20H37M23 27H37M23 34H31" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="44" cy="42" r="9" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M41 42L43 44L47 40" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Antrean & Riwayat</span>
+        </button>
+
+        <button onclick="navigate('reports')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px]">
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <rect x="12" y="14" width="40" height="34" rx="6" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M18 40L27 29L35 34L46 21" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="27" cy="29" r="3" fill="#F472B6" stroke="#1E293B" stroke-width="1.5"/>
+              <circle cx="46" cy="21" r="3" fill="#F472B6" stroke="#1E293B" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Laporan & Shift</span>
+        </button>
+
+        <button onclick="navigate('settings-catalog')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px]">
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <rect x="14" y="16" width="36" height="32" rx="6" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+              <circle cx="32" cy="32" r="9" fill="#FDE047" stroke="#1E293B" stroke-width="2.2"/>
+              <path d="M32 28V36M28 32H36" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Layanan & ATK</span>
+        </button>
+
+        <button onclick="navigate('settings-store')" class="menu-card p-4 md:p-6 flex flex-col items-center justify-center text-center min-h-[100px]">
+          <div class="w-10 h-10 mb-2.5 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <circle cx="28" cy="24" r="8" fill="#F472B6" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M14 48C14 40 20 35 28 35C36 35 42 40 42 48" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="36" y="14" width="16" height="12" rx="4" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="text-xs md:text-sm font-bold text-slate-600">Toko & Akun</span>
+        </button>
+      </div>
+
+      <div class="menu-card p-4"><div class="dash-intro"><h2>Transaksi terbaru</h2><button onclick="navigate('orders');switchOrderMainTab('history')" class="text-xs font-bold">Lihat riwayat →</button></div><div id="dash-recent"></div></div></section>

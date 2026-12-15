@@ -1,0 +1,16 @@
+<div id="modal-order" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full max-w-[400px] rounded-t-3xl md:rounded-3xl p-5 space-y-2.5">
+      <h3 class="font-extrabold text-sm text-[#15192c]" id="modal-order-title">Detail Pelanggan</h3>
+      <input type="text" id="cust-name" placeholder="Nama Pelanggan" class="w-full border rounded-xl p-2.5 text-xs">
+      <input type="text" id="cust-phone" placeholder="No. WhatsApp (08xxx)" class="w-full border rounded-xl p-2.5 text-xs">
+      <input type="text" id="cust-notes" placeholder="Catatan Jilid / Print" class="w-full border rounded-xl p-2.5 text-xs">
+      <div id="dp-section">
+        <label class="text-[10px] text-slate-500 font-bold">Uang Muka / DP (Rp)</label>
+        <input type="number" id="cust-dp" value="0" class="w-full border rounded-xl p-2.5 text-xs mt-1">
+      </div>
+      <div id="payment-panel" class="space-y-2"><label>Metode pembayaran</label><select id="payment-method" onchange="paymentUI()" class="w-full border rounded-xl p-2"><option value="cash">Tunai</option><option value="transfer">Transfer manual</option><option value="qris">QRIS Sandbox</option></select><input id="payment-cash" type="number" min="0" placeholder="Uang diterima" class="w-full border rounded-xl p-2"><label id="payment-confirm-wrap" hidden><input id="payment-confirm" type="checkbox"> Transfer sudah diterima</label><div id="payment-qr" class="text-center"></div><p id="payment-message" role="status"></p></div><div class="flex gap-2 pt-2">
+        <button onclick="closeModal('modal-order')" class="flex-1 bg-slate-100 text-slate-600 py-2.5 rounded-xl font-bold text-xs">Batal</button>
+        <button id="payment-submit" onclick="checkout()" class="flex-1 bg-[#15192c] text-white py-2.5 rounded-xl font-bold text-xs">Simpan</button>
+      </div>
+    </div>
+  </div>

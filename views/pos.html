@@ -1,0 +1,56 @@
+<section id="view-pos" class="hidden space-y-4">
+      <!-- Switch Utama 2 Tab Besar: Layanan vs ATK -->
+      <div class="bg-white p-1.5 rounded-full shadow-sm flex gap-1.5">
+        <button onclick="setPosTab('layanan')" id="tab-layanan" class="flex-1 py-2.5 px-4 rounded-full text-xs font-bold bg-[#15192c] text-white transition">
+          Layanan (FC, Print & Jasa)
+        </button>
+        <button onclick="setPosTab('atk')" id="tab-atk" class="flex-1 py-2.5 px-4 rounded-full text-xs font-bold text-slate-500 hover:bg-slate-50 transition">
+          ATK
+        </button>
+      </div>
+
+      <!-- Baris Pencarian (Muncul untuk ATK dan juga bisa cari Layanan) -->
+      <div class="relative">
+        <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+          </svg>
+        </span>
+        <input type="text" id="pos-search-input" oninput="renderPosItems()" placeholder="Cari layanan atau barang ATK..." class="w-full bg-white rounded-2xl pl-10 pr-9 py-2.5 text-xs shadow-sm border border-blue-50 focus:outline-none focus:border-[#15192c]">
+        <button id="btn-clear-search" onclick="clearPosSearch()" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-rose-500 font-bold text-sm">
+          ×
+        </button>
+      </div>
+
+      <!-- Filter Kecil Jenis Layanan (Muncul saat di tab Layanan) -->
+      <div id="layanan-subfilter" class="flex gap-1.5 overflow-x-auto hide-scrollbar">
+        <button onclick="setLayananSubFilter('all')" id="sub-all" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#15192c] text-white whitespace-nowrap">Semua Layanan</button>
+        <button onclick="setLayananSubFilter('fotocopy')" id="sub-fotocopy" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 whitespace-nowrap">Fotocopy</button>
+        <button onclick="setLayananSubFilter('print')" id="sub-print" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 whitespace-nowrap">Print</button>
+        <button onclick="setLayananSubFilter('finishing')" id="sub-finishing" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-slate-600 whitespace-nowrap">Jasa Lain / Jilid</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <div id="pos-items-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+
+        <div class="menu-card p-4 space-y-3 border border-blue-100">
+          <div class="flex justify-between items-center border-b pb-2">
+            <span class="font-bold text-xs text-[#15192c]">Keranjang Belanja</span>
+            <button onclick="clearCart()" class="text-[11px] text-rose-500 font-bold">Hapus Semua</button>
+          </div>
+          <div id="cart-list" class="space-y-1.5 text-xs max-h-40 overflow-y-auto">
+            <p class="text-slate-400 italic text-center py-3 text-[11px]">Pilih layanan atau barang</p>
+          </div>
+          <div class="border-t pt-2.5">
+            <div class="flex justify-between font-extrabold text-sm text-[#15192c] mb-3">
+              <span>Total</span>
+              <span id="cart-total">Rp 0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openOrderModal('direct')" class="bg-emerald-500 text-white py-2.5 rounded-xl font-bold text-xs">Bayar Langsung</button>
+              <button onclick="openOrderModal('queue')" class="bg-[#15192c] text-white py-2.5 rounded-xl font-bold text-xs">+ Masuk Antrean</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

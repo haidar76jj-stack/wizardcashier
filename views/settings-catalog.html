@@ -1,0 +1,41 @@
+<section id="view-settings-catalog" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="menu-card p-4 space-y-2.5">
+          <h3 class="font-bold text-xs text-[#15192c]">+ Tambah Layanan Baru (Print / FC / Jilid)</h3>
+          <input type="text" id="new-srv-name" placeholder="Nama Layanan (misal: Print Foto / Jilid Spiral)" class="w-full border rounded-xl p-2.5 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="new-srv-cat" class="border rounded-xl p-2 text-xs bg-white font-semibold text-slate-700">
+              <option value="print">Jenis: Print</option>
+              <option value="fotocopy">Jenis: Fotocopy</option>
+              <option value="finishing">Jenis: Jasa Lain/Jilid</option>
+            </select>
+            <select id="new-srv-paper" class="border rounded-xl p-2 text-xs bg-white text-slate-700">
+              <option value="kertas_a4">Potong Kertas A4</option>
+              <option value="kertas_f4">Potong Kertas F4</option>
+              <option value="none">Tanpa Potong Kertas</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" id="new-srv-price" placeholder="Harga Normal (Rp)" class="border rounded-xl p-2 text-xs">
+            <input type="number" id="new-srv-bulk" placeholder="Harga Grosir >50 lbr" class="border rounded-xl p-2 text-xs">
+          </div>
+          <button onclick="addNewService()" class="w-full bg-[#15192c] text-white py-2.5 rounded-xl font-bold text-xs">Simpan Layanan</button>
+        </div>
+
+        <div class="menu-card p-4 space-y-2.5">
+          <h3 class="font-bold text-xs text-[#15192c]">+ Tambah Barang ATK</h3>
+          <input type="text" id="new-atk-name" placeholder="Nama Barang ATK (misal: Lakban Bening)" class="w-full border rounded-xl p-2.5 text-xs">
+          <div class="grid grid-cols-3 gap-1.5">
+            <input type="number" id="new-atk-cost" placeholder="Modal" class="border rounded-xl p-2 text-xs">
+            <input type="number" id="new-atk-price" placeholder="Harga Jual" class="border rounded-xl p-2 text-xs">
+            <input type="number" id="new-atk-stock" placeholder="Stok" class="border rounded-xl p-2 text-xs">
+          </div>
+          <button onclick="addNewAtk()" class="w-full bg-cyan-600 text-white py-2.5 rounded-xl font-bold text-xs">Simpan Barang ATK</button>
+        </div>
+      </div>
+
+      <div class="menu-card p-4 space-y-2">
+        <h3 class="font-bold text-xs text-[#15192c]">Edit / Hapus Daftar Layanan & Harga</h3>
+        <div id="catalog-edit-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+    </section>
