@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WizardCashier - Sistem Fotocopy & ATK Responsif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css?v=021">
+  <link rel="icon" href="/static/img/wizard.png" type="image/png">
+</head>
+<body>
+<div id="wizard-splash" role="status" aria-label="Memuat WizardCashier"><img src="/static/img/wizard.png" alt=""><strong>WizardCashier</strong><span>Point of Sale & Inventory</span><div class="wizard-loader"></div></div>
+
+<p id="db-status" role="status" aria-live="polite">Menghubungkan database...</p><div class="app-shell" id="app-root" inert>
+  <!-- ================= HEADER ROYAL BLUE ================= -->
+  <header class="royal-header">
+    <div class="wizard-header-row">
+      <button class="shop-identity" onclick="navigate('settings-store')" title="Ubah identitas toko">
+        <span class="shop-logo"><img id="header-profile-img" alt="Logo toko" class="hidden"><svg id="header-profile-default" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#e0e7ff"/><path d="M8 16h20v13H8z M6 16l3-8h18l3 8 M14 29V20h8v9" fill="none" stroke="#45466b" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span id="header-store-name">Nama toko belum diatur</span>
+      </button>
+      <div class="wizard-brand"><img src="/static/img/wizard.png" alt=""><span>WizardCashier</span></div>
+    </div>
+    <button id="btn-back" onclick="navigate('dashboard')" class="hidden wizard-back">← Kembali</button>
+
+    <div>
+      <h1 class="text-xl md:text-2xl font-bold tracking-tight" id="header-page-title">Dashboard</h1>
+      <p class="text-xs text-slate-500 mt-0.5" id="header-shop-subtitle">Update Hari Ini</p>
+    </div>
+  </header>
+
+  <!-- ================= KONTEN UTAMA ================= -->
+  <main class="sheet-body">
+
+    <!-- 1. DASHBOARD GRID -->
+    {{dashboard}}
+
+    <!-- 2. KASIR (POS): TAB "LAYANAN" (FC + PRINT + JASA LAIN) & TAB "ATK" + SEARCH -->
+    {{pos}}
+
+    <!-- 3. STOK & KONVERSI RIM -->
+    {{stock}}
+
+    <!-- 4. ANTREAN ORDER + RIWAYAT HARIAN -->
+    {{orders}}
+
+    <!-- 5. LAPORAN & SHIFT -->
+    {{reports}}
+
+    <!-- 6A. KELOLA LAYANAN & ATK -->
+    {{settings-catalog}}
+
+    <!-- 6B. PENGATURAN TOKO, FOTO PROFIL & KARYAWAN -->
+    {{settings-store}}
+
+  </main>
+
+  <!-- ================= BOTTOM NAVIGATION MELENGKUNG ================= -->
+<nav class="curved-nav" aria-label="Navigasi utama"><button data-view="dashboard" onclick="navigate('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>Beranda</span></button><button data-view="pos" onclick="navigate('pos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"/></svg><span>Kasir</span></button><button data-view="orders" onclick="navigate('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"/></svg><span>Antrean</span></button><button data-view="reports" onclick="navigate('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10 M10 20V4 M16 20V13 M22 20V7"/></svg><span>Laporan</span></button><button data-view="settings-store" onclick="navigate('settings-store')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Toko</span></button></nav>
+
+  <!-- ================= MODAL SIMPAN ANTREAN ================= -->
+  {{modal-pos}}
+
+  <!-- ================= MODAL EDIT LAPORAN ================= -->
+  {{modal-reports}}
+
+  <!-- ================= MODAL EDIT JASA ================= -->
+  {{modal-catalog}}
+
+  <!-- ================= MODAL PRATINJAU LINK PELANGGAN ================= -->
+  {{modal-orders}}
+</div>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/state.js"></script>
+<script src="/static/js/store.js"></script>
+<script src="/static/js/pos.js"></script>
+<script src="/static/js/reports.js"></script>
+<script src="/static/js/stock.js"></script>
+<script src="/static/js/orders.js"></script>
+<script src="/static/js/catalog.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/payment.js"></script>
+<script src="/static/js/branding.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
